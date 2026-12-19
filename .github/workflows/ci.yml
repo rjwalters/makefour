@@ -63,7 +63,9 @@ jobs:
         run: npm run build
 
   e2e:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.57 cannot install Chromium on ubuntu-26.04,
+    # which ubuntu-latest now resolves to. Unpin after upgrading Playwright.
+    runs-on: ubuntu-24.04
     needs: build
     # E2E tests need maintenance - make non-blocking for now
     continue-on-error: true
